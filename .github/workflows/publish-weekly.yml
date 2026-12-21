@@ -1,0 +1,19 @@
+name: Publish weekly questions
+on:
+  push:
+    branches: ['claude/**', 'weekly']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Validate question bank
+        run: python3 tools/validate_bank.py question-bank.json
+      - name: Fast-forward main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor origin/main HEAD
+          git push origin HEAD:main
