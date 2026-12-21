@@ -1,217 +1,571 @@
 {
   "topics": [
-    { "id": "llm-basics", "track": "AiForDotNet", "title": "LLM fundamentals", "summary": "Tokens, context windows, temperature and why models hallucinate." },
-    { "id": "prompting", "track": "AiForDotNet", "title": "Prompt engineering", "summary": "System prompts, few-shot examples and structured output." },
-    { "id": "rag", "track": "AiForDotNet", "title": "Embeddings and RAG", "summary": "Vector search and grounding answers in your own data." },
-    { "id": "dotnet-ai", "track": "AiForDotNet", "title": "AI libraries in .NET", "summary": "Microsoft.Extensions.AI, Semantic Kernel and vector data abstractions." },
-    { "id": "agents-mcp", "track": "AiForDotNet", "title": "Agents, tools and MCP", "summary": "Tool calling, agent loops and the Model Context Protocol." },
-    { "id": "sd-scaling", "track": "SystemDesign", "title": "Scalability basics", "summary": "Scaling out, load balancing and stateless services." },
-    { "id": "sd-data", "track": "SystemDesign", "title": "Data and caching", "summary": "Caching strategies, replication, sharding and consistency." },
-    { "id": "sd-messaging", "track": "SystemDesign", "title": "Messaging and resilience", "summary": "Queues, idempotency, retries and circuit breakers." }
+    {
+      "id": "llm-basics",
+      "track": "AiForDotNet",
+      "title": "LLM fundamentals",
+      "summary": "Tokens, context windows, temperature and why models hallucinate."
+    },
+    {
+      "id": "prompting",
+      "track": "AiForDotNet",
+      "title": "Prompt engineering",
+      "summary": "System prompts, few-shot examples and structured output."
+    },
+    {
+      "id": "rag",
+      "track": "AiForDotNet",
+      "title": "Embeddings and RAG",
+      "summary": "Vector search and grounding answers in your own data."
+    },
+    {
+      "id": "dotnet-ai",
+      "track": "AiForDotNet",
+      "title": "AI libraries in .NET",
+      "summary": "Microsoft.Extensions.AI, Semantic Kernel and vector data abstractions."
+    },
+    {
+      "id": "agents-mcp",
+      "track": "AiForDotNet",
+      "title": "Agents, tools and MCP",
+      "summary": "Tool calling, agent loops and the Model Context Protocol."
+    },
+    {
+      "id": "sd-scaling",
+      "track": "SystemDesign",
+      "title": "Scalability basics",
+      "summary": "Scaling out, load balancing and stateless services."
+    },
+    {
+      "id": "sd-data",
+      "track": "SystemDesign",
+      "title": "Data and caching",
+      "summary": "Caching strategies, replication, sharding and consistency."
+    },
+    {
+      "id": "sd-messaging",
+      "track": "SystemDesign",
+      "title": "Messaging and resilience",
+      "summary": "Queues, idempotency, retries and circuit breakers."
+    }
   ],
   "questions": [
     {
-      "id": "llm-001", "topicId": "llm-basics",
+      "id": "llm-001",
+      "topicId": "llm-basics",
       "prompt": "What is a 'token' in the context of an LLM?",
-      "options": ["A unit of text (often part of a word) the model reads and writes", "An API key used to authenticate", "One full sentence of input", "A single GPU operation"],
+      "options": [
+        "A unit of text (often part of a word) the model reads and writes",
+        "An API key used to authenticate",
+        "One full sentence of input",
+        "A single GPU operation"
+      ],
       "correctOptionIndex": 0,
       "explanation": "Models split text into tokens, roughly 3 to 4 characters of English each. Pricing, speed and context limits are all measured in tokens."
     },
     {
-      "id": "llm-002", "topicId": "llm-basics",
+      "id": "llm-002",
+      "topicId": "llm-basics",
       "prompt": "What does the 'context window' limit?",
-      "options": ["How many requests per minute you can send", "The total tokens of input plus output the model can handle in one request", "How long the model remembers you between sessions", "The size of the model's training data"],
+      "options": [
+        "How many requests per minute you can send",
+        "The total tokens of input plus output the model can handle in one request",
+        "How long the model remembers you between sessions",
+        "The size of the model's training data"
+      ],
       "correctOptionIndex": 1,
       "explanation": "The context window is the model's working memory for one call. Everything you send (system prompt, history, documents) and everything it generates must fit inside it."
     },
     {
-      "id": "llm-003", "topicId": "llm-basics",
+      "id": "llm-003",
+      "topicId": "llm-basics",
       "prompt": "You want consistent, repeatable answers for classifying support tickets. Which temperature setting fits best?",
-      "options": ["A high value such as 1.5", "A low value such as 0 to 0.2", "Temperature has no effect on output", "Whatever maximises max_tokens"],
+      "options": [
+        "A high value such as 1.5",
+        "A low value such as 0 to 0.2",
+        "Temperature has no effect on output",
+        "Whatever maximises max_tokens"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Low temperature makes the model pick the most likely tokens, so output is more deterministic. Higher values add variety, which suits creative writing more than classification."
     },
     {
-      "id": "llm-004", "topicId": "llm-basics",
+      "id": "llm-004",
+      "topicId": "llm-basics",
       "prompt": "Why do LLMs 'hallucinate'?",
-      "options": ["They predict plausible text and have no built-in fact checking", "Their servers run out of memory", "They are trained only on fiction", "Hallucination only happens when temperature is 0"],
+      "options": [
+        "They predict plausible text and have no built-in fact checking",
+        "Their servers run out of memory",
+        "They are trained only on fiction",
+        "Hallucination only happens when temperature is 0"
+      ],
       "correctOptionIndex": 0,
       "explanation": "An LLM generates the most plausible continuation, not a verified fact. Grounding with retrieved data (RAG), tools and citations reduces this risk."
     },
     {
-      "id": "prompt-001", "topicId": "prompting",
+      "id": "prompt-001",
+      "topicId": "prompting",
       "prompt": "What is the main purpose of a system prompt?",
-      "options": ["To log the conversation", "To set the model's role, rules and tone for the whole conversation", "To store the user's password", "To speed up the response"],
+      "options": [
+        "To log the conversation",
+        "To set the model's role, rules and tone for the whole conversation",
+        "To store the user's password",
+        "To speed up the response"
+      ],
       "correctOptionIndex": 1,
       "explanation": "The system prompt is persistent instruction that frames every turn. Put the role, constraints and output format there rather than repeating them in each user message."
     },
     {
-      "id": "prompt-002", "topicId": "prompting",
+      "id": "prompt-002",
+      "topicId": "prompting",
       "prompt": "What is 'few-shot prompting'?",
-      "options": ["Sending a prompt several times and averaging results", "Including a few worked input/output examples in the prompt", "Limiting the answer to a few words", "Fine-tuning a model on a few documents"],
+      "options": [
+        "Sending a prompt several times and averaging results",
+        "Including a few worked input/output examples in the prompt",
+        "Limiting the answer to a few words",
+        "Fine-tuning a model on a few documents"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Showing the model 2 to 5 examples of what you want is often the quickest way to get a consistent format or style, with no training needed."
     },
     {
-      "id": "prompt-003", "topicId": "prompting",
+      "id": "prompt-003",
+      "topicId": "prompting",
       "prompt": "Your C# code needs to parse the model's answer into an object. What's the most reliable approach?",
-      "options": ["Ask nicely for JSON and use regex on the result", "Use structured output with a JSON schema, then deserialize", "Set temperature to 2", "Parse the answer with string.Split"],
+      "options": [
+        "Ask nicely for JSON and use regex on the result",
+        "Use structured output with a JSON schema, then deserialize",
+        "Set temperature to 2",
+        "Parse the answer with string.Split"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Structured output (a JSON schema enforced by the API) gives you valid, typed JSON. In .NET, Microsoft.Extensions.AI can generate the schema from your C# type."
     },
     {
-      "id": "rag-001", "topicId": "rag",
+      "id": "rag-001",
+      "topicId": "rag",
       "prompt": "What is an embedding?",
-      "options": ["A compressed copy of a document", "A vector of numbers that represents the meaning of text", "An encrypted prompt", "A model's training checkpoint"],
+      "options": [
+        "A compressed copy of a document",
+        "A vector of numbers that represents the meaning of text",
+        "An encrypted prompt",
+        "A model's training checkpoint"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Embeddings map text to points in a high-dimensional space where similar meanings sit close together. That is what makes semantic search possible."
     },
     {
-      "id": "rag-002", "topicId": "rag",
+      "id": "rag-002",
+      "topicId": "rag",
       "prompt": "In Retrieval-Augmented Generation (RAG), what happens before the LLM is called?",
-      "options": ["The model is retrained on your documents", "Relevant chunks of your data are retrieved and added to the prompt", "The user's question is translated to SQL", "The answer is cached for next time"],
+      "options": [
+        "The model is retrained on your documents",
+        "Relevant chunks of your data are retrieved and added to the prompt",
+        "The user's question is translated to SQL",
+        "The answer is cached for next time"
+      ],
       "correctOptionIndex": 1,
       "explanation": "RAG = retrieve, then generate. You search your own data (usually by vector similarity), put the best matches in the prompt, and ask the model to answer from them."
     },
     {
-      "id": "rag-003", "topicId": "rag",
+      "id": "rag-003",
+      "topicId": "rag",
       "prompt": "Which similarity measure is most commonly used to compare embeddings?",
-      "options": ["Levenshtein distance", "Cosine similarity", "MD5 hash comparison", "String equality"],
+      "options": [
+        "Levenshtein distance",
+        "Cosine similarity",
+        "MD5 hash comparison",
+        "String equality"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Cosine similarity compares the angle between two vectors, which captures how close their meanings are regardless of vector length."
     },
     {
-      "id": "rag-004", "topicId": "rag",
+      "id": "rag-004",
+      "topicId": "rag",
       "prompt": "Why are documents split into chunks before embedding them?",
-      "options": ["Embedding models only accept English", "Smaller focused chunks give more precise matches and fit in the context window", "It makes the documents encrypted", "Vector databases can't store long text"],
+      "options": [
+        "Embedding models only accept English",
+        "Smaller focused chunks give more precise matches and fit in the context window",
+        "It makes the documents encrypted",
+        "Vector databases can't store long text"
+      ],
       "correctOptionIndex": 1,
       "explanation": "A whole document has one blurry embedding. Chunks of a few hundred tokens (often with some overlap) let search find the exact passage that answers the question."
     },
     {
-      "id": "dotnet-001", "topicId": "dotnet-ai",
+      "id": "dotnet-001",
+      "topicId": "dotnet-ai",
       "prompt": "What is IChatClient in Microsoft.Extensions.AI?",
-      "options": ["A SignalR chat hub", "A provider-neutral abstraction for talking to chat models", "A Teams bot SDK", "An Azure-only REST client"],
+      "options": [
+        "A SignalR chat hub",
+        "A provider-neutral abstraction for talking to chat models",
+        "A Teams bot SDK",
+        "An Azure-only REST client"
+      ],
       "correctOptionIndex": 1,
       "explanation": "IChatClient lets you write code once and swap providers (OpenAI, Azure OpenAI, Ollama and others) through configuration, just like ILogger does for logging."
     },
     {
-      "id": "dotnet-002", "topicId": "dotnet-ai",
+      "id": "dotnet-002",
+      "topicId": "dotnet-ai",
       "prompt": "In Microsoft.Extensions.AI, how do you add cross-cutting behaviour like caching, logging or telemetry to an IChatClient?",
-      "options": ["Inherit from a base ChatClient class", "Wrap it in a pipeline with ChatClientBuilder (middleware style)", "Edit the model's weights", "Use reflection to patch the client"],
+      "options": [
+        "Inherit from a base ChatClient class",
+        "Wrap it in a pipeline with ChatClientBuilder (middleware style)",
+        "Edit the model's weights",
+        "Use reflection to patch the client"
+      ],
       "correctOptionIndex": 1,
       "explanation": "ChatClientBuilder composes decorators such as UseDistributedCache, UseLogging, UseOpenTelemetry and UseFunctionInvocation, similar to ASP.NET Core middleware."
     },
     {
-      "id": "dotnet-003", "topicId": "dotnet-ai",
+      "id": "dotnet-003",
+      "topicId": "dotnet-ai",
       "prompt": "Which interface in Microsoft.Extensions.AI produces embeddings?",
-      "options": ["IEmbeddingGenerator<TInput, TEmbedding>", "IVectorClient", "IChatClient.Embed()", "ITextTokenizer"],
+      "options": [
+        "IEmbeddingGenerator<TInput, TEmbedding>",
+        "IVectorClient",
+        "IChatClient.Embed()",
+        "ITextTokenizer"
+      ],
       "correctOptionIndex": 0,
       "explanation": "IEmbeddingGenerator<string, Embedding<float>> is the standard abstraction. Pair it with a vector store (Microsoft.Extensions.VectorData) to build RAG."
     },
     {
-      "id": "dotnet-004", "topicId": "dotnet-ai",
+      "id": "dotnet-004",
+      "topicId": "dotnet-ai",
       "prompt": "In Semantic Kernel, what is a 'plugin'?",
-      "options": ["A Visual Studio extension", "A group of functions the model can call, often C# methods marked with [KernelFunction]", "A NuGet package of prompts only", "A GPU driver"],
+      "options": [
+        "A Visual Studio extension",
+        "A group of functions the model can call, often C# methods marked with [KernelFunction]",
+        "A NuGet package of prompts only",
+        "A GPU driver"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Plugins expose your code as tools. The model sees each function's name and description and decides when to call it."
     },
     {
-      "id": "agent-001", "topicId": "agents-mcp",
+      "id": "agent-001",
+      "topicId": "agents-mcp",
       "prompt": "What is 'tool calling' (also called function calling)?",
-      "options": ["The model runs arbitrary code on your server by itself", "The model asks your app to run a named function with arguments, and your app returns the result", "Calling the model from a CLI tool", "A way to train the model faster"],
+      "options": [
+        "The model runs arbitrary code on your server by itself",
+        "The model asks your app to run a named function with arguments, and your app returns the result",
+        "Calling the model from a CLI tool",
+        "A way to train the model faster"
+      ],
       "correctOptionIndex": 1,
       "explanation": "The model only requests the call. Your code executes it and sends back the result, so you stay in control of what actually runs."
     },
     {
-      "id": "agent-002", "topicId": "agents-mcp",
+      "id": "agent-002",
+      "topicId": "agents-mcp",
       "prompt": "What problem does the Model Context Protocol (MCP) solve?",
-      "options": ["It compresses prompts", "It standardises how AI apps connect to tools and data sources", "It replaces HTTP", "It is a new model architecture"],
+      "options": [
+        "It compresses prompts",
+        "It standardises how AI apps connect to tools and data sources",
+        "It replaces HTTP",
+        "It is a new model architecture"
+      ],
       "correctOptionIndex": 1,
       "explanation": "MCP is an open protocol: build a tool server once and any MCP-compatible client can use it. There is an official C# SDK for building MCP servers and clients in .NET."
     },
     {
-      "id": "agent-003", "topicId": "agents-mcp",
+      "id": "agent-003",
+      "topicId": "agents-mcp",
       "prompt": "What best describes an 'AI agent'?",
-      "options": ["Any chatbot with a name", "An LLM in a loop that plans, calls tools and uses the results until a goal is reached", "A background Windows service", "A model that never needs prompts"],
+      "options": [
+        "Any chatbot with a name",
+        "An LLM in a loop that plans, calls tools and uses the results until a goal is reached",
+        "A background Windows service",
+        "A model that never needs prompts"
+      ],
       "correctOptionIndex": 1,
       "explanation": "The key difference from a single chat call is the loop: think, act with a tool, observe the result, repeat. Guardrails and step limits matter because each loop costs time and tokens."
     },
     {
-      "id": "agent-004", "topicId": "agents-mcp",
+      "id": "agent-004",
+      "topicId": "agents-mcp",
       "prompt": "An agent can call a tool that deletes customer records. What's the most important safeguard?",
-      "options": ["Use a higher temperature", "Require human approval (or strict authorization) before destructive actions", "Hide the tool description", "Give the agent admin rights so it never fails"],
+      "options": [
+        "Use a higher temperature",
+        "Require human approval (or strict authorization) before destructive actions",
+        "Hide the tool description",
+        "Give the agent admin rights so it never fails"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Treat model output as untrusted input. Use least privilege, validate arguments, and put a human in the loop for anything irreversible."
     },
     {
-      "id": "sd-scale-001", "topicId": "sd-scaling",
+      "id": "sd-scale-001",
+      "topicId": "sd-scaling",
       "prompt": "What's the difference between scaling up and scaling out?",
-      "options": ["They are the same thing", "Up = a bigger machine; out = more machines", "Up = more machines; out = a bigger machine", "Out only applies to databases"],
+      "options": [
+        "They are the same thing",
+        "Up = a bigger machine; out = more machines",
+        "Up = more machines; out = a bigger machine",
+        "Out only applies to databases"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Vertical scaling (up) is simple but hits a ceiling. Horizontal scaling (out) can grow much further but needs stateless services and load balancing."
     },
     {
-      "id": "sd-scale-002", "topicId": "sd-scaling",
+      "id": "sd-scale-002",
+      "topicId": "sd-scaling",
       "prompt": "Why should web API instances be stateless when scaling out?",
-      "options": ["Stateless code compiles faster", "Any instance can handle any request, so the load balancer can route freely", "It removes the need for a database", "Stateful services are not allowed in .NET"],
+      "options": [
+        "Stateless code compiles faster",
+        "Any instance can handle any request, so the load balancer can route freely",
+        "It removes the need for a database",
+        "Stateful services are not allowed in .NET"
+      ],
       "correctOptionIndex": 1,
       "explanation": "If session data lives in memory on one server, users break when routed elsewhere. Keep state in a shared store like Redis or a database instead."
     },
     {
-      "id": "sd-scale-003", "topicId": "sd-scaling",
+      "id": "sd-scale-003",
+      "topicId": "sd-scaling",
       "prompt": "What does a load balancer health check do?",
-      "options": ["Scans code for vulnerabilities", "Stops sending traffic to instances that aren't responding correctly", "Monitors the developer's health", "Compresses responses"],
+      "options": [
+        "Scans code for vulnerabilities",
+        "Stops sending traffic to instances that aren't responding correctly",
+        "Monitors the developer's health",
+        "Compresses responses"
+      ],
       "correctOptionIndex": 1,
       "explanation": "The load balancer periodically calls an endpoint (in ASP.NET Core, MapHealthChecks) and removes unhealthy instances from rotation."
     },
     {
-      "id": "sd-data-001", "topicId": "sd-data",
+      "id": "sd-data-001",
+      "topicId": "sd-data",
       "prompt": "In the cache-aside pattern, what happens on a cache miss?",
-      "options": ["The request fails", "The app reads from the database, then stores the result in the cache", "The cache fetches from the database by itself", "The whole cache is cleared"],
+      "options": [
+        "The request fails",
+        "The app reads from the database, then stores the result in the cache",
+        "The cache fetches from the database by itself",
+        "The whole cache is cleared"
+      ],
       "correctOptionIndex": 1,
       "explanation": "With cache-aside the application owns the logic: check cache, fall back to the source, then populate the cache with an expiry. HybridCache in .NET implements this for you."
     },
     {
-      "id": "sd-data-002", "topicId": "sd-data",
+      "id": "sd-data-002",
+      "topicId": "sd-data",
       "prompt": "The CAP theorem says that during a network partition a distributed system must choose between...",
-      "options": ["Cost and performance", "Consistency and availability", "Caching and persistence", "Security and speed"],
+      "options": [
+        "Cost and performance",
+        "Consistency and availability",
+        "Caching and persistence",
+        "Security and speed"
+      ],
       "correctOptionIndex": 1,
       "explanation": "When nodes can't talk to each other, you either refuse some requests to stay consistent (CP) or keep answering with possibly stale data (AP)."
     },
     {
-      "id": "sd-data-003", "topicId": "sd-data",
+      "id": "sd-data-003",
+      "topicId": "sd-data",
       "prompt": "What is database sharding?",
-      "options": ["Making read-only copies of the whole database", "Splitting data across multiple databases by a key such as customer id", "Encrypting the database", "Deleting old rows"],
+      "options": [
+        "Making read-only copies of the whole database",
+        "Splitting data across multiple databases by a key such as customer id",
+        "Encrypting the database",
+        "Deleting old rows"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Sharding spreads writes and storage across servers. Read replicas help read-heavy loads; sharding helps when one server can't hold or write all the data."
     },
     {
-      "id": "sd-msg-001", "topicId": "sd-messaging",
+      "id": "sd-msg-001",
+      "topicId": "sd-messaging",
       "prompt": "Why put a message queue between an order API and an email service?",
-      "options": ["Queues make emails prettier", "To decouple them so the API stays fast and emails survive the email service being down", "Queues are required by HTTP", "To avoid writing tests"],
+      "options": [
+        "Queues make emails prettier",
+        "To decouple them so the API stays fast and emails survive the email service being down",
+        "Queues are required by HTTP",
+        "To avoid writing tests"
+      ],
       "correctOptionIndex": 1,
       "explanation": "The API just publishes an event and returns. The consumer processes at its own pace and retries later if it fails, so one slow service doesn't take down the other."
     },
     {
-      "id": "sd-msg-002", "topicId": "sd-messaging",
+      "id": "sd-msg-002",
+      "topicId": "sd-messaging",
       "prompt": "Most queues deliver messages 'at least once'. What must your consumer be?",
-      "options": ["Asynchronous", "Idempotent: processing the same message twice has the same effect as once", "Written in C#", "Stateless and without a database"],
+      "options": [
+        "Asynchronous",
+        "Idempotent: processing the same message twice has the same effect as once",
+        "Written in C#",
+        "Stateless and without a database"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Duplicates will happen. Track processed message ids or design operations so repeats are harmless (for example 'set status to Paid' rather than 'add 10 to balance')."
     },
     {
-      "id": "sd-msg-003", "topicId": "sd-messaging",
+      "id": "sd-msg-003",
+      "topicId": "sd-messaging",
       "prompt": "What does a circuit breaker do?",
-      "options": ["Stops calling a failing dependency for a while so it can recover and your app fails fast", "Restarts the server automatically", "Encrypts outgoing calls", "Limits users to one request per second"],
+      "options": [
+        "Stops calling a failing dependency for a while so it can recover and your app fails fast",
+        "Restarts the server automatically",
+        "Encrypts outgoing calls",
+        "Limits users to one request per second"
+      ],
       "correctOptionIndex": 0,
       "explanation": "After repeated failures the breaker 'opens' and calls fail immediately instead of piling up. In .NET, Polly and Microsoft.Extensions.Http.Resilience provide this."
     },
     {
-      "id": "sd-msg-004", "topicId": "sd-messaging",
+      "id": "sd-msg-004",
+      "topicId": "sd-messaging",
       "prompt": "Why add jitter to exponential backoff retries?",
-      "options": ["To make logs easier to read", "So many clients don't all retry at the exact same moment and overload the service again", "Jitter makes retries faster", "It is required for HTTPS"],
+      "options": [
+        "To make logs easier to read",
+        "So many clients don't all retry at the exact same moment and overload the service again",
+        "Jitter makes retries faster",
+        "It is required for HTTPS"
+      ],
       "correctOptionIndex": 1,
       "explanation": "Without jitter, thousands of clients that failed together retry together (the 'thundering herd'). Random delay spreads them out."
+    },
+    {
+      "id": "gen-sd-data-20261221-1",
+      "topicId": "sd-data",
+      "prompt": "When updating an item with cache-aside, which order avoids a concurrent reader re-caching stale data?",
+      "options": [
+        "Delete the cache key first, then update the data store",
+        "Update the cache first, then update the data store",
+        "Update the data store first, then delete the cache key",
+        "Update both at once without ordering"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "If you delete the key before updating the store, a concurrent reader can miss, reload the old value and cache it again. Updating the store first and then invalidating avoids that.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+    },
+    {
+      "id": "gen-sd-data-20261221-2",
+      "topicId": "sd-data",
+      "prompt": "Which data is a poor fit for cache-aside in a cache shared by many apps or users?",
+      "options": [
+        "Sensitive or security-related data that must come from the primary source",
+        "Frequently read product catalog entries",
+        "Rarely changing lookup data",
+        "Expensive-to-compute report results"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Sensitive or security-related data should always be read from the primary source, especially when the cache is shared, so it isn't exposed or served stale.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+    },
+    {
+      "id": "gen-sd-data-20261221-3",
+      "topicId": "sd-data",
+      "prompt": "Why is hash(key) mod N a risky sharding scheme when you may add shards later?",
+      "options": [
+        "It cannot spread keys evenly across shards",
+        "Changing N reassigns most keys, forcing large data migrations",
+        "It requires a lookup table that must be cached",
+        "It only supports range queries"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "With modulo hashing, changing the shard count moves most keys to different shards. Consistent hashing limits the movement to a small fraction of keys.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding"
+    },
+    {
+      "id": "gen-sd-data-20261221-4",
+      "topicId": "sd-data",
+      "prompt": "Which attribute is the worst choice for a shard key?",
+      "options": [
+        "A high-cardinality tenant ID",
+        "An immutable customer ID",
+        "A composite of tenant ID and user ID",
+        "A monotonically increasing autoincrement ID or timestamp"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Monotonically increasing values send all new writes to the latest shard, creating a hotspot. Good keys are immutable, high-cardinality and match the dominant queries.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding"
+    },
+    {
+      "id": "gen-sd-data-20261221-5",
+      "topicId": "sd-data",
+      "prompt": "With CQRS using separate read and write stores, how do you reliably persist state and publish the event that updates the read store?",
+      "options": [
+        "Write to the store, then publish the event in a separate unrelated step",
+        "Have the read side poll the write database every second",
+        "Use the Transactional Outbox pattern and make the read-side consumer idempotent",
+        "Share one database connection between both sides"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "The outbox persists state and the event atomically, and an idempotent consumer tolerates duplicate delivery, keeping the read model correct despite retries.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs"
+    },
+    {
+      "id": "gen-sd-data-20261221-6",
+      "topicId": "sd-data",
+      "prompt": "For which system is CQRS generally NOT recommended?",
+      "options": [
+        "An app with simple domain rules and basic CRUD screens",
+        "A collaborative app with many simultaneous editors",
+        "A read-heavy system where reads and writes must scale separately",
+        "A complex domain with frequently changing business rules"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "CQRS adds complexity, including eventual consistency and extra synchronization. It isn't worth it when the domain is simple and CRUD is sufficient.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs"
+    },
+    {
+      "id": "gen-sd-messaging-20261221-1",
+      "topicId": "sd-messaging",
+      "prompt": "What does a circuit breaker do in the Half-Open state?",
+      "options": [
+        "Rejects every request until restarted manually",
+        "Lets all traffic through and resets the failure counter",
+        "Permanently disables the remote service",
+        "Lets a limited number of trial requests through, closing on success or reopening on failure"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "After the open timeout, a few trial requests pass. If they succeed the breaker closes; if any fails it returns to Open. This avoids flooding a recovering service.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+    },
+    {
+      "id": "gen-sd-messaging-20261221-2",
+      "topicId": "sd-messaging",
+      "prompt": "Why shouldn't one circuit breaker cover calls to several independent data shards?",
+      "options": [
+        "Breakers can only wrap one HTTP client",
+        "A failing shard could trip the breaker and block calls to healthy shards",
+        "Each shard needs a different timeout value",
+        "It would increase the failure counter too slowly"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Merging errors from independent providers means one failing shard can open the circuit and block requests to healthy ones. Use separate breakers per resource.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+    },
+    {
+      "id": "gen-sd-messaging-20261221-3",
+      "topicId": "sd-messaging",
+      "prompt": "You retry a failed 'charge credit card' call because the response was lost. What must you consider first?",
+      "options": [
+        "Whether the operation is idempotent, to avoid charging twice",
+        "Whether the retry delay is exactly one second",
+        "Whether the cache holds the previous response",
+        "Whether the request body is under 1 MB"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "The service may have processed the request even though the response was lost. A non-idempotent retry can duplicate the action, so use idempotence techniques.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry"
+    },
+    {
+      "id": "gen-sd-messaging-20261221-4",
+      "topicId": "sd-messaging",
+      "prompt": "How should the retry policy differ between an interactive user request and a batch job?",
+      "options": [
+        "Both should retry indefinitely with no delay",
+        "Interactive should retry many times; batch should fail fast",
+        "Interactive should fail fast with few retries; batch can use more retries with exponential delays",
+        "They should use exactly the same policy"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Interactive operations should fail fast with few, short retries and a friendly message. Batch jobs can tolerate more retries with exponentially increasing delays.",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry"
     }
   ]
 }
